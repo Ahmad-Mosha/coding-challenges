@@ -9,10 +9,14 @@ function readFile(file: string): string {
 }
 
 function count(data: string): number {
-  data = readFile(path);
+  const result = data.split("\n");
+  return result.length - 1;
 }
 
-console.log(readFile(path));
+const data = readFile(path);
+console.log(count(data));
+
+// console.log(readFile(path));
 
 // fs.readFile(path, "utf-8", (err, data) => {
 //   if (err) {
