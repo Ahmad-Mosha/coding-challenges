@@ -13,6 +13,14 @@ function count(data: string): number {
   return result.length - 1;
 }
 
+function countWords(data: string): number {
+  const trimmed = data.trim();
+  if (trimmed == "") {
+    return 0;
+  }
+  return trimmed.split(/\s+/).length;
+}
+
 const data = readFile(path);
 console.log(count(data));
 
