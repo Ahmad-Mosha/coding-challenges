@@ -14,15 +14,30 @@ function count(data: string): number {
 }
 
 function countWords(data: string): number {
-  const trimmed = data.trim();
-  if (trimmed == "") {
-    return 0;
+  let inside = false;
+  let count = 0;
+  for (const char of data) {
+    if (!isWhiteSpace(char)) {
+      if (!inside) {
+        count += 1;
+      }
+      inside = true;
+    } else {
+      inside = false;
+    }
   }
-  return trimmed.split(/\s+/).length;
+  return count;
 }
 
+function isWhiteSpace(char: string): boolean {
+  if (char === " " || char === "\n" || char === "\r" || char === "\t") {
+    return true;
+  }
+  return false;
+}
 const data = readFile(path);
 console.log(count(data));
+console.log(countWords(data));
 
 // console.log(readFile(path));
 
