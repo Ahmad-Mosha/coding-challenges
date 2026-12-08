@@ -30,10 +30,7 @@ function countWords(data: string): number {
 }
 
 function isWhiteSpace(char: string): boolean {
-  if (char === " " || char === "\n" || char === "\r" || char === "\t") {
-    return true;
-  }
-  return false;
+  return char === " " || char === "\n" || char === "\r" || char === "\t";
 }
 const data = readFile(path);
 console.log(count(data));
