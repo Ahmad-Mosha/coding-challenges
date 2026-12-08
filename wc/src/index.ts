@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import fs from "node:fs";
 
 const path: string =
@@ -8,7 +9,19 @@ function readFile(file: string): string {
   return data;
 }
 
-function count(data: string): number {
+function countBytes(data: string): number {
+  return Buffer.byteLength(data);
+}
+
+function countChars(data: string): number {
+  let count = 0;
+  for (const char of data) {
+    count += 1;
+  }
+  return count;
+}
+
+function countLines(data: string): number {
   const result = data.split("\n");
   return result.length - 1;
 }
@@ -33,23 +46,7 @@ function isWhiteSpace(char: string): boolean {
   return char === " " || char === "\n" || char === "\r" || char === "\t";
 }
 const data = readFile(path);
-console.log(count(data));
+console.log(countLines(data));
 console.log(countWords(data));
-
-// console.log(readFile(path));
-
-// fs.readFile(path, "utf-8", (err, data) => {
-//   if (err) {
-//     console.log(err);
-//     return;
-//   }
-//   console.log(data);
-// });
-
-// fs.stat(path, (err, stats) => {
-//   if (err) {
-//     console.log(err);
-//     return;
-//   }
-//   console.log(stats.size);
-// });
+console.log(countChars(data));
+console.log(countBytes(data));
