@@ -4,6 +4,21 @@ import fs from "node:fs";
 const path: string =
   "/Users/ahmadgamal/job-preparation/coding-challenges/wc/tests/test.txt";
 
+function readArgs(data: string) {
+  for (let i = 2; i <= process.argv.length; i++) {
+    if (process.argv[i] == "l") countLines(data);
+    else if (process.argv[i] == "w") countWords(data);
+    else if (process.argv[i] == "m") countChars(data);
+    else if (process.argv[i] == "c") countBytes(data);
+    else {
+      countLines(data);
+      countWords(data);
+      countChars(data);
+      countBytes(data);
+    }
+  }
+}
+
 function readFile(file: string): string {
   const data = fs.readFileSync(file, "utf-8");
   return data;
@@ -50,3 +65,4 @@ console.log(countLines(data));
 console.log(countWords(data));
 console.log(countChars(data));
 console.log(countBytes(data));
+console.log(process.argv);
