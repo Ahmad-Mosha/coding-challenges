@@ -1,22 +1,29 @@
 import { Buffer } from "node:buffer";
 import fs from "node:fs";
 
-const path: string =
-  "/Users/ahmadgamal/job-preparation/coding-challenges/wc/tests/test.txt";
+type Options = {
+  flags: string[];
+  file: string;
+};
 
-function readArgs(data: string) {
-  for (let i = 2; i <= process.argv.length; i++) {
-    if (process.argv[i] == "l") countLines(data);
-    else if (process.argv[i] == "w") countWords(data);
-    else if (process.argv[i] == "m") countChars(data);
-    else if (process.argv[i] == "c") countBytes(data);
-    else {
-      countLines(data);
-      countWords(data);
-      countChars(data);
-      countBytes(data);
+function readArgs(args: string[]): Options {
+  const flags: string[] = [];
+  let file: string | undefined;
+  for (const arg of args) {
+    if (arg.startsWith("-")) {
+      flags.push(arg);
+    } else if (file === undefined) {
+      file = arg;
+    } else {
+      throw new Error("Only one file is sup[orted fow now");
     }
   }
+
+  if (file === undefined) {
+    throw new Error("missing file name");
+  }
+
+  return { flags, file };
 }
 
 function readFile(file: string): string {
@@ -37,8 +44,13 @@ function countChars(data: string): number {
 }
 
 function countLines(data: string): number {
-  const result = data.split("\n");
-  return result.length - 1;
+  let count = 0;
+  for (const char of data) {
+    if (char === "\n") {
+      count += 1;
+    }
+  }
+  return count;
 }
 
 function countWords(data: string): number {
@@ -60,7 +72,8 @@ function countWords(data: string): number {
 function isWhiteSpace(char: string): boolean {
   return char === " " || char === "\n" || char === "\r" || char === "\t";
 }
-const data = readFile(path);
+const options = readArgs(process.argv.slice(2));
+const data = readFile(options.file);
 console.log(countLines(data));
 console.log(countWords(data));
 console.log(countChars(data));
