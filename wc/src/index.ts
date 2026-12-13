@@ -26,6 +26,8 @@ function readArgs(args: string[]): Options {
   return { flags, file };
 }
 
+// function print()
+
 function readFile(file: string): string {
   const data = fs.readFileSync(file, "utf-8");
   return data;
