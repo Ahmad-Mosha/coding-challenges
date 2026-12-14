@@ -26,7 +26,14 @@ function readArgs(args: string[]): Options {
   return { flags, file };
 }
 
-// function print()
+function print(data: string) {
+  console.log(
+    countBytes(data),
+    countChars(data),
+    countLines(data),
+    countWords(data),
+  );
+}
 
 function readFile(file: string): string {
   const data = fs.readFileSync(file, "utf-8");
@@ -76,8 +83,9 @@ function isWhiteSpace(char: string): boolean {
 }
 const options = readArgs(process.argv.slice(2));
 const data = readFile(options.file);
-console.log(countLines(data));
-console.log(countWords(data));
-console.log(countChars(data));
-console.log(countBytes(data));
+// console.log(countLines(data));
+// console.log(countWords(data));
+// console.log(countChars(data));
+// console.log(countBytes(data));
 console.log(process.argv);
+print(data);
