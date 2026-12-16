@@ -6,6 +6,22 @@ type Options = {
   file: string;
 };
 
+type Counts = {
+  lines: number;
+  words: number;
+  chars: number;
+  bytes: number;
+};
+
+function count(data: string): Counts {
+  return {
+    lines: countLines(data),
+    words: countWords(data),
+    chars: countChars(data),
+    bytes: countBytes(data),
+  };
+}
+
 function readArgs(args: string[]): Options {
   const flags: string[] = [];
   let file: string | undefined;
@@ -26,13 +42,20 @@ function readArgs(args: string[]): Options {
   return { flags, file };
 }
 
-function print(data: string) {
-  console.log(
-    countBytes(data),
-    countChars(data),
-    countLines(data),
-    countWords(data),
-  );
+function print(counts: Counts, options: Options): void {
+  const { flags, file } = options;
+  const parts: number[] = [];
+
+  if (flags.includes("-l")) parts.push(counts.lines);
+  if (flags.includes("-w")) parts.push(counts.words);
+  if (flags.includes("-m")) parts.push(counts.chars);
+  if (flags.includes("-c")) parts.push(counts.bytes);
+
+  if (flags.length === 0) {
+    parts.push(counts.lines, counts.words, counts.bytes);
+  }
+
+  console.log(`${parts.join(" ")} ${file}`);
 }
 
 function readFile(file: string): string {
@@ -83,9 +106,5 @@ function isWhiteSpace(char: string): boolean {
 }
 const options = readArgs(process.argv.slice(2));
 const data = readFile(options.file);
-// console.log(countLines(data));
-// console.log(countWords(data));
-// console.log(countChars(data));
-// console.log(countBytes(data));
-console.log(process.argv);
-print(data);
+const counts = count(data);
+print(counts, options);
